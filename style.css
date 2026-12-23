@@ -1,0 +1,126 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  min-height: 100vh;
+  background: linear-gradient(
+    to right,
+    #5aa85a 0%, #5aa85a 30%,
+    #ffffff 30%, #ffffff 68%,
+    #d9434a 68%, #d9434a 100%
+  );
+  color: #000;
+}
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+/* ---------- ШАПКА ---------- */
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  padding: 20px 0;
+  border-bottom: 2px solid #333;
+}
+.logo img { width: 110px; display: block; }
+.contacts-mini { font-size: 16px; line-height: 1.7; }
+.contacts-mini p { margin-bottom: 6px; }
+
+/* ---------- НАВИГАЦИЯ ---------- */
+.nav { display: flex; justify-content: space-between; gap: 16px; margin: 24px 0; }
+.nav a {
+  flex: 1;
+  text-align: center;
+  padding: 16px 10px;
+  border-radius: 18px;
+  text-decoration: none;
+  color: #fff;
+  font-size: 20px;
+  font-family: Arial, sans-serif;
+  background: #0e2b0e;
+  transition: opacity .2s;
+}
+.nav a.bordo { background: #3a0808; }
+.nav a:hover { opacity: .85; }
+.nav a.active { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* ---------- ЗАГОЛОВКИ ---------- */
+.page-title {
+  display: inline-block;
+  background: #3a0808;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 22px;
+  padding: 14px 46px;
+  border-radius: 18px;
+  margin: 10px auto 30px;
+  text-align: center;
+}
+.page-title.green { background: #0e2b0e; }
+.center { text-align: center; }
+
+/* ---------- ГЛАВНАЯ ---------- */
+.about { display: flex; gap: 30px; align-items: flex-start; }
+.about-photo { flex: 1; border: 8px solid #4a1010; line-height: 0; }
+.about-photo img { width: 100%; height: auto; display: block; }
+.about-text {
+  flex: 1;
+  color: #000000;
+  font-size: 19px;
+  line-height: 1.5;
+  text-align: center;
+  padding: 10px 20px;
+  text-shadow: 0 1px 2px rgba(0,0,0,.4);
+}
+
+/* ---------- МЕНЮ / ГАЛЕРЕЯ ---------- */
+.menu-section { margin-bottom: 30px; }
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px; }
+.menu-photo { border: 8px solid #4a1010; line-height: 0; cursor: zoom-in; }
+.menu-photo.green-border { border-color: #0e2b0e; }
+.menu-photo img { width: 100%; height: auto; display: block; }
+
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.gallery .frame { border: 8px solid #4a1010; line-height: 0; cursor: zoom-in; }
+.gallery .frame.green { border-color: #0e2b0e; }
+.gallery img { width: 100%; height: auto; display: block; }
+
+/* ---------- КОНТАКТЫ ---------- */
+.contacts-page { max-width: 420px; margin: 0 auto; background: #fff; padding: 40px 30px; }
+.contacts-page .page-title { display: block; }
+.contact-row { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 34px; font-size: 18px; line-height: 1.4; }
+.contact-row .ico { font-size: 26px; flex-shrink: 0; }
+
+/* ---------- ЛАЙТБОКС ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100%; max-height: 100%; box-shadow: 0 8px 40px rgba(0,0,0,.6); }
+.lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  font-size: 40px;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* ---------- АДАПТИВ ---------- */
+@media (max-width: 800px) {
+  .header { flex-direction: column; align-items: center; text-align: center; }
+  .nav { flex-wrap: wrap; }
+  .nav a { flex: 1 1 45%; }
+  .about { flex-direction: column; }
+  .menu-grid, .gallery { grid-template-columns: 1fr; }
+}
